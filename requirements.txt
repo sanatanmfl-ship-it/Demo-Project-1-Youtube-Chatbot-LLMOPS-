@@ -1,0 +1,51 @@
+# Environment Variables
+python-dotenv
+
+# FastAPI Backend
+fastapi
+uvicorn
+
+# Google Gemini
+langchain-google-genai
+
+# LangChain Core
+langchain-core
+langchain
+langchain-classic
+
+# Ollama
+langchain-ollama
+
+# Groq
+langchain-groq
+
+# Mistral
+langchain-mistralai
+
+# Community and Document Loaders
+langchain-community
+
+# Cohere
+langchain-cohere
+
+# OpenRouter / OpenAI-compatible APIs
+langchain-openai
+
+# NVIDIA
+langchain-nvidia-ai-endpoints
+
+# Document Dependencies
+pypdf
+docx2txt
+beautifulsoup4
+requests
+
+# Semantic Text Splitter
+langchain-experimental
+
+# Vector Database
+faiss-cpu
+
+# YouTube Transcript
+youtube-transcript-api
+pytube

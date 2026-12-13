@@ -1,0 +1,40 @@
+Changes made in Retrieval.py – Summary
+We made two major changes to your original Retrieval.py to make it compatible with FastAPI.
+1. Created load_vector_store() function
+Previously, FAISS was loaded directly when the Python file executed.
+
+Now, we moved the loading process inside a function:
+def load_vector_store():    # Initialize embeddings    # Load FAISS database    return vector_store
+
+
+
+Purpose:
+- Loads the previously saved FAISS database.
+- Returns the vector store.
+- Can be imported and reused in other Python files.
+2. Created create_mmr_retriever() function
+Previously, MMR retriever was created directly in the script.
+
+Now:
+def create_mmr_retriever(vector_store):    mmr_retriever = vector_store.as_retriever(        search_type="mmr",        search_kwargs={            "k": 3,            "fetch_k": 5,            "lambda_mult": 0.5        }    )    return mmr_retriever
+
+
+
+Purpose:
+- Accepts the FAISS vector store.
+- Creates the MMR retriever.
+- Returns the retriever for Augmentation.py.
+3. Added standalone execution
+if __name__ == "__main__":
+
+
+
+Allows us to execute Retrieval.py independently for testing without automatically executing its testing code when imported elsewhere.
+Overall changes
+Original Retrieval.py	Updated Retrieval.py
+Direct FAISS loading	load_vector_store()
+Direct MMR creation	create_mmr_retriever()
+Direct execution	Standalone execution block
+Difficult to reuse	Easy to import into other modules
+
+Remember: The actual retrieval logic, Similarity Search, MMR parameters and FAISS implementation remain unchanged. We only reorganized the code into reusable functions for FastAPI integration.

@@ -1,0 +1,26 @@
+if __name__ == "__main__": – Summary
+Purpose: Allows a Python file to be executed independently as well as imported into another Python file without automatically executing its standalone code.
+Two situations
+1. Direct Execution
+python indexing.py
+
+
+- Python sets __name__ = "__main__".
+- The condition becomes TRUE.
+- Code inside the condition executes.
+- User enters the YouTube URL and indexing starts.
+2. Importing into another file
+from indexing import index_youtube_video
+
+
+
+- Python sets __name__ = "indexing".
+- The condition becomes FALSE.
+- Standalone code is skipped.
+- The indexing function can be imported and called whenever required.
+Why do we use it in our FastAPI project?
+- Prevents unwanted execution of input() during imports.
+- Allows independent testing of each Python file.
+- Makes functions reusable in FastAPI.
+- Prevents indexing from starting automatically when FastAPI launches.
+Remember: if __name__ == "__main__": ensures that code executes only when the Python file is run directly, not when it is imported.

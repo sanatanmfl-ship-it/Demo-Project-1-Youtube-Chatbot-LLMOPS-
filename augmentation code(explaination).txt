@@ -1,0 +1,53 @@
+Changes made in Augmentation.py – Summary
+We made two major structural changes to your original Augmentation.py to make it compatible with FastAPI.
+1. Changed the Retrieval import
+Previously:
+from retrieval import mmr_retriever
+
+
+
+Now:
+from retrieval import load_vector_store, create_mmr_retriever
+
+
+
+Purpose:
+- Import reusable functions from Retrieval.py.
+- Load the FAISS vector store.
+- Create the MMR retriever when required.
+2. Created create_augmentation_chain() function
+Previously, context_chain, parallel_chain and rag_prompt were created directly in the script.
+
+Now, we moved them inside:
+def create_augmentation_chain(mmr_retriever):
+
+
+
+This function:
+- Accepts the MMR retriever.
+- Creates the context chain.
+- Creates the parallel chain.
+- Creates the RAG prompt.
+- Returns both parallel_chain and rag_prompt.
+return parallel_chain, rag_prompt
+
+
+
+3. Added standalone execution
+if __name__ == "__main__":
+
+
+
+Allows us to execute Augmentation.py independently for testing without automatically running its testing code when imported into another file.
+Overall changes
+Original Augmentation.py	Updated Augmentation.py
+Direct retriever import	Function-based retriever initialization
+Direct chain creation	create_augmentation_chain()
+Direct execution	Standalone execution block
+Difficult to reuse	Easy to import into Generation.py
+
+Remember: Your original RAG logic remains unchanged:
+
+MMR Retriever → format_docs() → RunnableParallel → RAG Prompt
+
+We only reorganized the code into reusable functions for FastAPI integration.

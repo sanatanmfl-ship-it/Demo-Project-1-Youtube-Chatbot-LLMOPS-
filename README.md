@@ -1,1 +1,2 @@
-# Demo-Project-1-Youtube-Chatbot-LLMOPS-
+YouTube RAG Chatbot using LangChain, FAISS, Ollama and FastAPI.
+Visibility

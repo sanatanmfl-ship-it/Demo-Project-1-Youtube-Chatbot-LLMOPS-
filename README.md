@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 Note -
 1. Make Indexing.py  , Execute it , then go to 2nd step i.e. Retrieval
 2. Retrieval , Execute it , then go to 3rd step i.e. Augmentation
@@ -25,3 +26,7 @@ Let's follow this order so that you understand every modification.
 6. Step 6 – Test using Swagger UI
    
    Run the application and test everything through the browser at /docs.
+=======
+YouTube RAG Chatbot using LangChain, FAISS, Ollama and FastAPI.
+Visibility
+>>>>>>> 4adf64510d2d657b6d697d808baa1f0b0211f1a5

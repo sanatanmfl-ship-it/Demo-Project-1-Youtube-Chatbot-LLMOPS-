@@ -1,0 +1,13 @@
+git init
+
+git add .
+
+git status
+
+git commit -m "Initial commit - YouTube RAG Chatbot
+
+git remote add origin https://github.com/sanatanmfl-ship-it/Demo-Project-1-Youtube-Chatbot-LLMOPS-.git
+
+git remote -v
+origin  https://github.com/sanatanmfl-ship-it/Demo-Project-1-Youtube-Chatbot-LLMOPS-.git (fetch)
+origin  https://github.com/sanatanmfl-ship-it/Demo-Project-1-Youtube-Chatbot-LLMOPS-.git (push)
